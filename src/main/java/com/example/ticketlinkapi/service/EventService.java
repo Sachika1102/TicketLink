@@ -1,22 +1,22 @@
 package com.example.ticketlinkapi.service;
 
-import com.example.ticketlinkapi.dto.request.response.EventResponse;
+import com.example.ticketlinkapi.entity.Event;
+import com.example.ticketlinkapi.repository.EventRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class EventService {
+    private final EventRepository eventRepository;
 
-
-    //イベント一覧画面
-    public List<EventResponse> getEvents() {
-        return getEvents();
+    public EventService(EventRepository eventRepository) {
+        this.eventRepository = eventRepository;
     }
 
-    //イベント一覧API
-    public List<EventResponse> getEventList() {
-        return List.of();
+    //イベント一覧画面
+    public List<Event> findAll() {
+        return eventRepository.findAll();
     }
 
 }
