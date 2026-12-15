@@ -5,6 +5,7 @@ import com.example.ticketlinkapi.service.EventService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -19,9 +20,11 @@ public class EventApiController {
         this.eventService = eventService;
     }
 
+    /** イベント一覧・検索 */
     @GetMapping
-    public ResponseEntity<List<Event>> findAllEvents() {
-        List<Event> events = eventService.findAll();
+    public ResponseEntity<List<Event>> findAllEvents(@RequestParam(required = false) String keyword,
+                                                     @RequestParam(required = false) String genre) {
+        List<Event> events = eventService.searchEvents(keyword, genre);
 
         return ResponseEntity.ok(events);
     }

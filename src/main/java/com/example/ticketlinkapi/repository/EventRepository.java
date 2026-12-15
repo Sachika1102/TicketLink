@@ -17,10 +17,13 @@ public class EventRepository {
         this.eventMapper = eventMapper;
     }
 
-    /**
-     * イベント一覧を取得
-     */
+    /** イベント一覧を取得 */
     public List<Event> findAll() {
         return eventMapper.findAll();
+    }
+
+    /** イベントを検索 */
+    public List<Event> searchEvents(String keyword, String genre) {
+        return eventMapper.searchEvents(keyword, genre);
     }
 }

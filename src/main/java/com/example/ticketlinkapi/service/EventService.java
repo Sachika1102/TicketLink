@@ -14,9 +14,14 @@ public class EventService {
         this.eventRepository = eventRepository;
     }
 
-    //イベント一覧画面
+    /** イベント一覧を取得 */
     public List<Event> findAll() {
         return eventRepository.findAll();
+    }
+
+    /** イベントを検索 */
+    public List<Event> searchEvents(String keyword, String genre) {
+        return eventRepository.searchEvents(keyword, genre);
     }
 
 }
