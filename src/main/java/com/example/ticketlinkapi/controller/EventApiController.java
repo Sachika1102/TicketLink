@@ -3,10 +3,7 @@ package com.example.ticketlinkapi.controller;
 import com.example.ticketlinkapi.entity.Event;
 import com.example.ticketlinkapi.service.EventService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,5 +24,16 @@ public class EventApiController {
         List<Event> events = eventService.searchEvents(keyword, genre);
 
         return ResponseEntity.ok(events);
+    }
+
+    @GetMapping("/{eventId}")
+    public ResponseEntity<Event> findEventById(@PathVariable Long eventId) {
+        Event event = eventService.findById(eventId);
+
+        if (event == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(event);
     }
 }

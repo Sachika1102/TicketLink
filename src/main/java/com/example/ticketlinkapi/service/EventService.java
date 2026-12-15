@@ -24,4 +24,9 @@ public class EventService {
         return eventRepository.searchEvents(keyword, genre);
     }
 
+    /** イベント詳細を取得 */
+    public Event findById(long eventId) {
+        return eventRepository.findById(eventId);
+    }
+
 }

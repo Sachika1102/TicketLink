@@ -51,4 +51,18 @@ public interface EventMapper {
         </script>
         """)
     List<Event> searchEvents(@Param("keyword") String keyword, @Param("genre") String genre);
+
+    /** イベント詳細を取得 */
+    @Select("""
+        SELECT
+            id,
+            name,
+            description,
+            genre,
+            image_url AS imageUrl,
+            created_at AS createdAt
+        FROM events
+        WHERE id = #{eventId}
+        """)
+    Event findById(@Param("eventId") Long eventId);
 }

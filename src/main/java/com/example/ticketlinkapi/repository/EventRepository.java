@@ -26,4 +26,9 @@ public class EventRepository {
     public List<Event> searchEvents(String keyword, String genre) {
         return eventMapper.searchEvents(keyword, genre);
     }
+
+    /** イベント詳細を取得 */
+    public Event findById(Long eventId) {
+        return eventMapper.findById(eventId);
+    }
 }
