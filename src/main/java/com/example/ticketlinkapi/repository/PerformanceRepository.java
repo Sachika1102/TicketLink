@@ -21,4 +21,9 @@ public class PerformanceRepository {
     public List<Performance> findByEventId(Long eventId) {
         return performanceMapper.findByEventId(eventId);
     }
+
+    /** 公演詳細を取得 */
+    public Performance findById(Long performanceId) {
+        return performanceMapper.findById(performanceId);
+    }
 }

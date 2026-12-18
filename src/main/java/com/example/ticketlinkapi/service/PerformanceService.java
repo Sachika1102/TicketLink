@@ -16,9 +16,13 @@ public class PerformanceService {
         this.performanceRepository = performanceRepository;
     }
 
-    /**
-     * イベントに紐づく公演一覧を取得 */
+    /** イベントに紐づく公演一覧を取得 */
     public List<Performance> findByEventId(Long eventId) {
         return performanceRepository.findByEventId(eventId);
+    }
+
+    /** 公演詳細を取得 */
+    public Performance findById(Long performanceId) {
+        return performanceRepository.findById(performanceId);
     }
 }
